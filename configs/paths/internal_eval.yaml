@@ -1,5 +1,5 @@
 defaults:
-  - train
+  - validate
 
 save_dir: null
 job_num: ''

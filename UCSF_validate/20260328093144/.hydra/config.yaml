@@ -1,0 +1,35 @@
+cls_mode: idh
+best_thres: ''
+ckpt: ./gliomt_vit_b_idh.pth
+data:
+  batch_size: 1
+  workers: 8
+  pin_memory: true
+  slice_percentile: 75
+  training_size: 224
+  k_fold: 5
+  fold_num: 0
+metric:
+  _target_: src.metrics.BinaryEvalMetrics
+model:
+  _target_: src.models.multimodal_vit.create_model
+  model_name: vit_base_patch16_224
+  pretrained: true
+  pretrained_cfg: augreg_in21k_ft_in1k
+  pretrained_strict: false
+  in_chans: 4
+  num_classes: 1
+  decoder_depth: 2
+  clini_embed_token: word
+  age_cutoff: 45
+paths:
+  root_dir: .
+  experiments_dir: ${paths.root_dir}/exp/
+  output_dir: ${hydra:runtime.output_dir}
+  work_dir: ${hydra:runtime.cwd}
+  time_dir: 20260328093144
+  data_root: ./data/UCSF_validate/
+  label_root: ./data/UCSF_validate_whole_label.xlsx
+  save_dir: .
+  job_num: ''
+  task_name: UCSF_validate

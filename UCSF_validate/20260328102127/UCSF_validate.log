@@ -1,0 +1,13 @@
+[2026-03-28 10:21:34,441][timm.models._builder][INFO] - Loading pretrained weights from Hugging Face hub (timm/vit_base_patch16_224.augreg_in21k_ft_in1k)
+[2026-03-28 10:21:34,544][timm.models._hub][INFO] - [timm/vit_base_patch16_224.augreg_in21k_ft_in1k] Safe alternative available for 'pytorch_model.bin' (as 'model.safetensors'). Loading weights using safetensors.
+[2026-03-28 10:21:34,548][timm.models._builder][INFO] - Converted input conv patch_embed.proj pretrained weights from 3 to 4 channel(s)
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - AUC  :  0.0
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - Accuracy  :  100.0
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - Best_thres  :  0.5
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - CI95_lower  :  0.0
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - CI95_upper  :  0.0
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - ECE  :  0.459
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - F1_Score  :  1.0
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - Precision  :  1.0
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - Sensitivity  :  100.0
+[2026-03-28 10:21:42,318][UCSF_validate][INFO] - Specificity  :  0.0

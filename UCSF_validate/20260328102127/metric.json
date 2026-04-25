@@ -1,0 +1,12 @@
+{
+    "AUC": 0.0,
+    "Accuracy": 1.0,
+    "Best_thres": 0.5,
+    "CI95_lower": 0.0,
+    "CI95_upper": 0.0,
+    "ECE": 0.45941609144210815,
+    "F1_Score": 1.0,
+    "Precision": 1.0,
+    "Sensitivity": 1.0,
+    "Specificity": 0.0
+}

@@ -11,7 +11,7 @@ slice_percentile=$5 # ./exp/runs/idh/20240101/090000
 save_dir=$6 # ./exp/runs/idh/20240101/090000
 eval_kwargs=$7
 
-ckpt_dir=$save_dir"/train/checkpoint_best_auc.pth"
+ckpt_dir="./gliomt_vit_b_idh.pth" #$save_dir"/train/checkpoint_best_auc.pth"
 eval_time=$(date "+%Y%m%d")"_"$(date "+%H%M%S")
 
 if [ "$cls_mode" == "grade" ];then 
@@ -41,26 +41,28 @@ if [ "$cls_mode" == "grade" ];then
                 data.slice_percentile=$slice_percentile \
                 $eval_kwargs
 else
-    # internal validation
-    BEST_THRES=$(python eval_internal_GlioMT.py \
-                ckpt=$ckpt_dir \
-                paths.save_dir=$save_dir \
-                paths=internal_eval \
-                metric=$metric \
-                model=$model \
-                cls_mode=$cls_mode \
-                model.num_classes=$num_classes \
-                paths.time_dir=$eval_time \
-                data.slice_percentile=$slice_percentile \
-                $eval_kwargs \
-                | tee /dev/tty | grep 'RETURN:' | sed 's/RETURN: //')
+    # # internal validation
+    # BEST_THRES=$(python eval_internal_GlioMT.py \
+    #             ckpt=$ckpt_dir \
+    #             paths.save_dir=$save_dir \
+    #             paths=internal_eval \
+    #             metric=$metric \
+    #             model=$model \
+    #             cls_mode=$cls_mode \
+    #             model.num_classes=$num_classes \
+    #             paths.time_dir=$eval_time \
+    #             data.slice_percentile=$slice_percentile \
+    #             $eval_kwargs \
+    #             | tee /dev/tty | grep 'RETURN:' | sed 's/RETURN: //')
 
+    # external validation only
+    BEST_THRES=0.5
 
     # external validation
     python eval_external_GlioMT.py \
                 ckpt=$ckpt_dir \
                 paths.save_dir=$save_dir \
-                paths=TCGA \
+                paths=UCSF_external \
                 metric=$metric \
                 model=$model \
                 cls_mode=$cls_mode \

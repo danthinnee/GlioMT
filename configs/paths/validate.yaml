@@ -1,0 +1,8 @@
+defaults:
+  - default
+
+#DATA
+data_root: ./data/VAL/
+label_root: ./data/VAL_whole_label.xlsx
+
+task_name: "validate"

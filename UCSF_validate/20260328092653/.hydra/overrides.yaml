@@ -1,0 +1,10 @@
+- ckpt=./gliomt_vit_b_idh.pth
+- paths.save_dir=.
+- paths=UCSF_external
+- metric=binary
+- model=GlioMT_vit_base
+- cls_mode=idh
+- model.num_classes=1
+- paths.time_dir=20260328_092653
+- best_thres=
+- data.slice_percentile=75
